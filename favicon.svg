@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Ventura Capital &amp; Estates</title>
-  <circle cx="32" cy="29" r="25.2" fill="none" stroke="#111111" stroke-width="2.7"/>
-  <g fill="#111111">
-    <path d="M14.5 45.2V31.5l8.2-8.2v21.9z"/>
-    <path d="M24.1 45.2V19.1l8-8v34.1z"/>
-    <path d="M33.5 45.2V27.3l8.2-8.2v26.1z"/>
-  </g>
-  <path d="M8.5 51.3Q32 41.8 55.5 51.3" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="10" fill="#08283A"/>
+  <circle cx="32" cy="29" r="22.5" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
+  <path d="M17 46V31.5l7-7v21.5M25.5 46V17.5l7-7V46M34 46V27l7-7v26" fill="#FFFFFF"/>
+  <path d="M10.5 51Q32 42.5 53.5 51" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
 </svg>
