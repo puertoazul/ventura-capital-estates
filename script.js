@@ -2,6 +2,7 @@ const $ = (s) => document.querySelector(s);
 let config = {};
 let properties = [];
 const money = (value) => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(value || 0);
+const administration = (p) => p.administracion_incluida ? 'Administración incluida en el arriendo' : (p.administracion ? `Administración: ${money(p.administracion)} / mes` : '');
 const waLink = (message='Hola, estoy interesado/a en conocer los apartamentos disponibles en Bogotá.') => `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
 function setupContact(){
   $('#headerWhatsapp').href=waLink(); $('#emptyWhatsapp').href=waLink(); $('#contactWhatsapp').href=waLink();
@@ -20,7 +21,7 @@ function filtered(){
 }
 function card(p){
  const image=p.imagenes?.[0] || '';
- return `<article class="property-card" tabindex="0" role="button" data-id="${escapeHtml(p.id)}" aria-label="Ver ${escapeHtml(p.titulo)}"><div class="property-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(p.titulo)}" loading="lazy">`:''}<span class="tag">${p.operacion==='venta'?'En venta':'En alquiler'}</span></div><div class="card-body"><div class="card-zone">${escapeHtml(p.zona||'Bogotá')}</div><h3 class="card-title">${escapeHtml(p.titulo)}</h3><div class="card-meta"><span>${p.habitaciones||'—'} hab.</span><span>${p.banos||'—'} baños</span><span>${p.area_m2||'—'} m²</span></div><div class="card-bottom"><span class="card-price">${money(p.precio)}${p.operacion==='alquiler'?'<small> / mes</small>':''}</span><span class="card-link">Ver detalles ↗</span></div></div></article>`;
+ return `<article class="property-card" tabindex="0" role="button" data-id="${escapeHtml(p.id)}" aria-label="Ver ${escapeHtml(p.titulo)}"><div class="property-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(p.titulo)}" loading="lazy">`:''}<span class="tag">${p.operacion==='venta'?'En venta':'En arriendo'}</span></div><div class="card-body"><div class="card-zone">${escapeHtml(p.zona||'Bogotá')}</div><h3 class="card-title">${escapeHtml(p.titulo)}</h3><div class="card-meta"><span>${p.habitaciones||'—'} hab.</span><span>${p.banos||'—'} baños</span><span>${p.area_m2||'—'} m²</span></div><div class="card-admin">${escapeHtml(administration(p))}</div><div class="card-bottom"><span class="card-price">${money(p.precio)}${p.operacion==='alquiler'?'<small> / mes</small>':''}</span><span class="card-link">Ver detalles ↗</span></div></div></article>`;
 }
 function render(){
  const list=filtered(); $('#resultsCount').textContent=`${list.length} ${list.length===1?'apartamento':'apartamentos'}`;
@@ -30,7 +31,7 @@ function render(){
 function showProperty(id){
  const p=properties.find(x=>String(x.id)===String(id)); if(!p)return;
  const msg=`Hola, estoy interesado/a en el apartamento "${p.titulo}" en ${p.zona}. ¿Podrían darme más información?`;
- $('#dialogContent').innerHTML=`<div class="dialog-inner"><p class="eyebrow dark">${p.operacion==='venta'?'APARTAMENTO EN VENTA':'APARTAMENTO EN ALQUILER'} · ${escapeHtml(p.zona)}</p><h2>${escapeHtml(p.titulo)}</h2><p>${escapeHtml(p.descripcion||'Consulta para conocer más detalles de esta propiedad.')}</p><div class="dialog-specs"><span>${p.habitaciones||'—'} habitaciones</span><span>${p.banos||'—'} baños</span><span>${p.area_m2||'—'} m²</span></div><h3>${money(p.precio)}${p.operacion==='alquiler'?' / mes':''}</h3><a class="gold-button" href="${waLink(msg)}" target="_blank" rel="noopener">Consultar este apartamento ↗</a></div>`;
+ $('#dialogContent').innerHTML=`<div class="dialog-inner"><p class="eyebrow dark">${p.operacion==='venta'?'APARTAMENTO EN VENTA':'APARTAMENTO EN ALQUILER'} · ${escapeHtml(p.zona)}</p><h2>${escapeHtml(p.titulo)}</h2><p>${escapeHtml(p.descripcion||'Consulta para conocer más detalles de esta propiedad.')}</p><div class="dialog-specs"><span>${p.habitaciones||'—'} habitaciones</span><span>${p.banos||'—'} baños</span><span>${p.area_m2||'—'} m²</span></div><p class="dialog-admin">${escapeHtml(administration(p))}</p><h3>${money(p.precio)}${p.operacion==='alquiler'?' / mes':''}</h3><a class="gold-button" href="${waLink(msg)}" target="_blank" rel="noopener">Consultar este apartamento ↗</a></div>`;
  $('#propertyDialog').showModal();
 }
 async function init(){
