@@ -1,0 +1,44 @@
+[
+  {
+    "id": "apt-001",
+    "titulo": "Apartamento en Multifamiliares Guajira",
+    "operacion": "alquiler",
+    "zona": "Multifamiliares Guajira",
+    "precio": 1650000,
+    "habitaciones": 3,
+    "banos": 1,
+    "area_m2": 62,
+    "administracion_incluida": true,
+    "administracion": 0,
+    "descripcion": "",
+    "imagenes": []
+  },
+  {
+    "id": "apt-002",
+    "titulo": "Apartamento en Multifamiliar Caquetá",
+    "operacion": "alquiler",
+    "zona": "Multifamiliar Caquetá",
+    "precio": 1550000,
+    "habitaciones": 2,
+    "banos": 1,
+    "area_m2": 55,
+    "administracion_incluida": true,
+    "administracion": 0,
+    "descripcion": "",
+    "imagenes": []
+  },
+  {
+    "id": "apt-003",
+    "titulo": "Apartamento en Multifamiliar Magdalena",
+    "operacion": "venta",
+    "zona": "Multifamiliar Magdalena",
+    "precio": 295000000,
+    "habitaciones": 2,
+    "banos": 1,
+    "area_m2": 62,
+    "administracion_incluida": false,
+    "administracion": 200000,
+    "descripcion": "",
+    "imagenes": []
+  }
+]
