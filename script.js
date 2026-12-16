@@ -26,7 +26,7 @@ function card(p){
 function render(){
  const list=filtered(); $('#resultsCount').textContent=`${list.length} ${list.length===1?'apartamento':'apartamentos'}`;
  $('#propertyGrid').innerHTML=list.map(card).join(''); $('#emptyState').hidden=list.length>0;
- $('#propertyGrid').querySelectorAll('.property-card').forEach(el=>{el.addEventListener('click',()=>{window.location.href=`property.html?id=${encodeURIComponent(el.dataset.id)}`});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=`property.html?id=${encodeURIComponent(el.dataset.id)}`}})});
+ $('#propertyGrid').querySelectorAll('.property-card').forEach(el=>{el.addEventListener('click',()=>{window.location.href=`propiedad.html?id=${encodeURIComponent(el.dataset.id)}`});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=`propiedad.html?id=${encodeURIComponent(el.dataset.id)}`}})});
 }
 function showProperty(id){
  const p=properties.find(x=>String(x.id)===String(id)); if(!p)return;
