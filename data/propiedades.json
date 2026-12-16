@@ -46,7 +46,8 @@
       "assets/propiedades/guajira/Gemini_Generated_Image_ggsqujggsqujggsq (8).jpeg",
       "assets/propiedades/guajira/Gemini_Generated_Image_ggsqujggsqujggsq (9).jpeg",
       "assets/propiedades/guajira/Gemini_Generated_Image_ggsqujggsqujggsq.jpeg"
-    ]
+    ],
+    "portada": "assets/propiedades/guajira/1797391188362.jpg"
   },
   {
     "id": "apt-002",
@@ -60,7 +61,8 @@
     "administracion_incluida": true,
     "administracion": 0,
     "descripcion": "",
-    "imagenes": []
+    "imagenes": [],
+    "portada": ""
   },
   {
     "id": "apt-003",
@@ -74,6 +76,7 @@
     "administracion_incluida": false,
     "administracion": 200000,
     "descripcion": "",
-    "imagenes": []
+    "imagenes": [],
+    "portada": ""
   }
 ]
