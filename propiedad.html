@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172B3A">
+<meta name="description" content="Conoce esta propiedad de Ventura Capital & Estates. Espacios que construyen patrimonio.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=individual-property-1">
+<title>Propiedad | Ventura Capital & Estates</title>
+<style>
+.property-page{background:#f5f0e6;min-height:100vh}.property-top{padding:24px clamp(22px,7vw,100px);display:flex;justify-content:space-between;align-items:center;background:#172b3a;color:#f5f0e6}.property-top .back-link{font-size:12px;color:#e8dfd0}.property-top .back-link:hover{color:#b99148}.property-main{max-width:1240px;margin:auto;padding:42px clamp(18px,5vw,60px) 90px}.property-heading{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:25px}.property-heading h1{font:500 clamp(32px,4.5vw,54px)/1.1 "Playfair Display",Georgia,serif;color:#172b3a;margin:8px 0}.property-location{font-size:12px;color:#777}.property-price{font:600 clamp(21px,2.5vw,30px) "DM Sans",Arial;color:#172b3a;text-align:right;white-space:nowrap}.property-price small{display:block;font-size:11px;color:#777;font-weight:400;margin-top:5px}.property-hero{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;height:490px;border-radius:2px;overflow:hidden;background:#e6e0d5}.property-hero-main,.property-hero-side a{display:block;position:relative;overflow:hidden;background:#ded8cd}.property-hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.property-hero a:hover img{transform:scale(1.025)}.property-hero-side{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0}.property-hero-side a{min-height:0}.property-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e6dfd3;margin:28px 0 48px;border:1px solid #e6dfd3}.property-fact{background:white;padding:21px;text-align:center}.property-fact strong{display:block;color:#172b3a;font:500 25px "Playfair Display",Georgia,serif}.property-fact span{display:block;color:#777;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}.property-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:55px}.property-section{margin-bottom:38px}.property-section h2{font:500 29px "Playfair Display",Georgia,serif;color:#172b3a;margin:0 0 17px}.property-description{font-size:14px;line-height:1.95;color:#555;white-space:pre-line}.property-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.property-gallery a{height:170px;display:block;overflow:hidden;background:#e4ded3}.property-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.property-gallery a:hover img{transform:scale(1.04)}.property-admin{font-size:12px;color:#8a754f;margin-top:15px}.property-cta{align-self:start;background:#172b3a;color:#f5f0e6;padding:28px;position:sticky;top:20px}.property-cta h3{font:500 25px "Playfair Display",Georgia,serif;margin:0 0 12px}.property-cta p{font-size:12px;line-height:1.8;color:#d6d2c9}.property-cta .gold-button{width:100%;justify-content:center;margin-top:12px}.property-cta .outline-button{display:block;text-align:center;color:#f5f0e6;margin-top:12px}.property-notfound{text-align:center;padding:100px 20px}.property-footer{background:#101f2a;color:#eee8dc;text-align:center;padding:35px 15px;font-size:11px}.property-loading{padding:90px;text-align:center;color:#777}
+@media(max-width:760px){.property-main{padding-top:28px}.property-heading{display:block}.property-price{text-align:left;margin-top:14px}.property-hero{height:auto;grid-template-columns:1fr;grid-template-rows:300px 145px}.property-hero-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.property-facts{grid-template-columns:repeat(2,1fr);margin:20px 0 35px}.property-layout{grid-template-columns:1fr;gap:25px}.property-cta{position:static;order:-1}.property-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.property-gallery a{height:135px}}
+</style>
+</head>
+<body class="property-page">
+<header class="property-top"><a class="footer-brand" href="index.html">VENTURA <span>CAPITAL &amp; ESTATES</span></a><a class="back-link" href="index.html#propiedades">← Volver al portafolio</a></header>
+<main id="propertyContent" class="property-main"><div class="property-loading">Cargando información del inmueble…</div></main>
+<footer class="property-footer">VENTURA CAPITAL &amp; ESTATES · Espacios que construyen patrimonio.</footer>
+<script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(v)||0);
+(async()=>{
+ const id=new URLSearchParams(location.search).get('id');
+ const root=document.getElementById('propertyContent');
+ try{
+  const [pr,cr]=await Promise.all([fetch('data/propiedades.json'),fetch('data/configuracion.json')]);
+  if(!pr.ok||!cr.ok)throw new Error('No fue posible cargar los datos.');
+  const [list,config]=await Promise.all([pr.json(),cr.json()]);
+  const p=list.find(x=>String(x.id)===String(id));
+  if(!p){root.innerHTML='<section class="property-notfound"><h1>Inmueble no encontrado</h1><p>La propiedad solicitada no está disponible.</p><a class="gold-button" href="index.html#propiedades">Volver al portafolio</a></section>';return;}
+  const imgs=[...new Set([p.portada,...(p.imagenes||[])].filter(Boolean))];
+  const cover=p.portada||imgs[0]||'';
+  const msg='Hola, estoy interesado/a en el inmueble "'+p.titulo+'" en '+(p.zona||'Bogotá')+'. ¿Podrían darme más información?';
+  const wa='https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(msg);
+  const op=p.operacion==='venta'?'EN VENTA':'EN ARRIENDO';
+  const admin=p.administracion_incluida?'Administración incluida en el arriendo':(p.administracion?'Administración: '+money(p.administracion)+' / mes':'');
+  const photo=(src,alt,cls='')=>src?'<a class="'+cls+'" href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(alt)+'"></a>':'';
+  root.innerHTML='<div class="property-heading"><div><p class="eyebrow dark">'+op+' · VENTURA CAPITAL &amp; ESTATES</p><h1>'+esc(p.titulo)+'</h1><div class="property-location">⌖ '+esc(p.zona||'Bogotá, Colombia')+'</div></div><div class="property-price">'+money(p.precio)+(p.operacion==='alquiler'?'<small>Valor mensual</small>':'<small>Precio de venta</small>')+'</div></div>'+
+  '<section class="property-hero">'+photo(cover,p.titulo,'property-hero-main')+'<div class="property-hero-side">'+photo(imgs[1]||cover,p.titulo)+' '+photo(imgs[2]||imgs[1]||cover,p.titulo)+'</div></section>'+
+  '<section class="property-facts"><div class="property-fact"><strong>'+esc(p.area_m2||'—')+'</strong><span>Metros cuadrados</span></div><div class="property-fact"><strong>'+esc(p.habitaciones||'—')+'</strong><span>Habitaciones</span></div><div class="property-fact"><strong>'+esc(p.banos||'—')+'</strong><span>Baños</span></div><div class="property-fact"><strong>'+esc(p.parqueaderos||'—')+'</strong><span>Parqueaderos</span></div></section>'+
+  '<div class="property-layout"><div><section class="property-section"><h2>Acerca de esta propiedad</h2><p class="property-description">'+esc(p.descripcion||'Comunícate con Ventura Capital & Estates para recibir más información sobre este inmueble, sus espacios y condiciones.')+'</p>'+(admin?'<p class="property-admin">'+esc(admin)+'</p>':'')+'</section>'+
+  (Array.isArray(p.caracteristicas)&&p.caracteristicas.length?'<section class="property-section"><h2>Características</h2><p class="property-description">'+p.caracteristicas.map(x=>'• '+esc(x)).join('<br>')+'</p></section>':'')+
+  (imgs.length?'<section class="property-section"><h2>Galería de fotografías</h2><div class="property-gallery">'+imgs.map((src,i)=>photo(src,p.titulo+' - fotografía '+(i+1))).join('')+'</div></section>':'')+
+  (p.direccion?'<section class="property-section"><h2>Ubicación</h2><p class="property-description">'+esc(p.direccion)+(p.zona?', '+esc(p.zona):'')+'</p></section>':'')+
+  '</div><aside class="property-cta"><h3>¿Te interesa este inmueble?</h3><p>Escríbenos para consultar disponibilidad, resolver tus dudas o coordinar una visita.</p><a class="gold-button" href="'+wa+'" target="_blank" rel="noopener">Consultar por WhatsApp ↗</a><a class="outline-button" href="mailto:'+esc(config.correo)+'?subject='+encodeURIComponent('Consulta sobre '+p.titulo)+'">Enviar un correo</a></aside></div>';
+  document.title=p.titulo+' | Ventura Capital & Estates';
+ }catch(e){console.error(e);root.innerHTML='<section class="property-notfound"><h1>No fue posible cargar la propiedad</h1><p>Intenta nuevamente o vuelve al portafolio.</p><a class="gold-button" href="index.html#propiedades">Volver</a></section>';}
+})();
+</script>
+</body></html>
