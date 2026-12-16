@@ -20,7 +20,7 @@ function filtered(){
  return properties.filter(p=>(op==='todas'||p.operacion===op)&&(!zone||p.zona===zone)&&Number(p.precio)<=max&&Number(p.habitaciones||0)>=beds);
 }
 function card(p){
- const image=p.imagenes?.[0] || '';
+ const image=p.portada || p.imagenes?.[0] || '';
  return `<article class="property-card" tabindex="0" role="button" data-id="${escapeHtml(p.id)}" aria-label="Ver ${escapeHtml(p.titulo)}"><div class="property-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(p.titulo)}" loading="lazy">`:''}<span class="tag">${p.operacion==='venta'?'En venta':'En arriendo'}</span></div><div class="card-body"><div class="card-zone">${escapeHtml(p.zona||'Bogotá')}</div><h3 class="card-title">${escapeHtml(p.titulo)}</h3><div class="card-meta"><span>${p.habitaciones||'—'} hab.</span><span>${p.banos||'—'} baños</span><span>${p.area_m2||'—'} m²</span></div><div class="card-admin">${escapeHtml(administration(p))}</div><div class="card-bottom"><span class="card-price">${money(p.precio)}${p.operacion==='alquiler'?'<small> / mes</small>':''}</span><span class="card-link">Ver detalles ↗</span></div></div></article>`;
 }
 function render(){
