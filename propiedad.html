@@ -22,7 +22,7 @@ body.property-page{margin:0;background:#fff;color:var(--p-ink);font-family:"DM S
 .property-heading h1{font:500 clamp(34px,4.5vw,58px)/1.08 "Playfair Display",Georgia,serif;color:var(--p-blue);margin:0 0 10px}
 .property-location{font-size:12px;color:#777}
 .property-price{font:600 clamp(24px,3vw,34px) "DM Sans",Arial,sans-serif;color:var(--p-blue);text-align:right;white-space:nowrap}
-.property-price small{display:block;font-size:11px;color:#888;font-weight:400;margin-top:6px}
+.property-price small{display:block;font-size:11px;color:#888;font-weight:400;margin-top:6px}.property-price-note{max-width:340px;margin:10px 0 0 auto;color:#666;font:400 11px/1.6 "DM Sans",Arial,sans-serif;white-space:normal}
 .property-hero{position:relative;display:grid;grid-template-columns:1.65fr 1fr;gap:10px;height:clamp(330px,42vw,540px);overflow:hidden;background:#e9e4db}
 .property-hero button{border:0;padding:0;display:block;position:relative;overflow:hidden;cursor:pointer;background:#ded8cd;min-width:0}
 .property-hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
@@ -70,7 +70,7 @@ body.property-page{margin:0;background:#fff;color:var(--p-ink);font-family:"DM S
 .lightbox-caption{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#eee;font-size:11px;letter-spacing:.1em}
 .lightbox-counter{color:#b99148;margin-left:12px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){
- .property-main{padding-top:30px}.property-heading{display:block}.property-price{text-align:left;margin-top:18px}
+ .property-main{padding-top:30px}.property-heading{display:block}.property-price{text-align:left;margin-top:18px}.property-price-note{margin-left:0}
  .property-hero{height:auto;grid-template-columns:1fr;grid-template-rows:300px 130px}.property-hero-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
  .property-facts{grid-template-columns:repeat(2,1fr);margin-bottom:42px}.property-layout{grid-template-columns:1fr;gap:18px}
  .property-cta{position:static;order:-1}.property-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.property-gallery button{height:145px}
@@ -151,7 +151,7 @@ body.property-page{margin:0;background:#fff;color:var(--p-ink);font-family:"DM S
    const nearby=Array.isArray(p.cercanias)?p.cercanias:[];
    const mapUrl=p.mapa_url||'';
    root.innerHTML=
-    '<div class="property-heading"><div><p class="property-kicker">'+operation+' · VENTURA CAPITAL &amp; ESTATES</p><h1>'+esc(p.titulo)+'</h1><div class="property-location">⌖ '+esc(p.zona||'Bogotá, Colombia')+'</div></div><div class="property-price">'+money(p.precio)+(p.operacion==='alquiler'?'<small>Valor mensual</small>':'<small>Precio de venta</small>')+'</div></div>'+
+    '<div class="property-heading"><div><p class="property-kicker">'+operation+' · VENTURA CAPITAL &amp; ESTATES</p><h1>'+esc(p.titulo)+'</h1><div class="property-location">⌖ '+esc(p.zona||'Bogotá, Colombia')+'</div></div><div class="property-price">'+money(p.precio)+(p.operacion==='alquiler'?'<small>Valor mensual</small>':'<small>Precio de venta</small>')+(p.nota_precio?'<p class="property-price-note">'+esc(p.nota_precio)+'</p>':'')+'</div></div>'+
     '<section class="property-hero" aria-label="Fotografías principales">'+photoButton(cover,0,'property-hero-main',p.titulo)+'<div class="property-hero-side">'+photoButton(galleryImages[1]||cover,Math.min(1,galleryImages.length-1),'',p.titulo)+' '+photoButton(galleryImages[2]||galleryImages[1]||cover,Math.min(2,galleryImages.length-1),'',p.titulo)+'</div><span class="photo-count">'+galleryImages.length+' fotografías</span></section>'+
     '<div class="property-actions"><button class="property-action" type="button" id="viewGallery">▧ Ver todas las fotografías</button><a class="property-action secondary" href="'+wa+'" target="_blank" rel="noopener">Agendar una visita ↗</a></div>'+
     '<section class="property-facts">'+fact(p.area_m2,'Metros cuadrados')+fact(p.habitaciones,'Habitaciones')+fact(p.banos,'Baños')+fact(p.parqueaderos,'Parqueaderos')+'</section>'+
