@@ -51,7 +51,18 @@
     "direccion": "Multifamiliar Guajira A - Cra. 24D No. 52-90 Sur, Bogotá, Colombia",
     "mapa_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.08722628447!2d-74.132804688969!3d4.578355202550823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9f0d389ab033%3A0x1e60420289ed8ef7!2sMultifamiliar%20Guajira%20A!5e0!3m2!1ses-419!2sco!4v1797915183362!5m2!1ses-419!2sco",
     "mapa_url": "https://www.google.com/maps/search/?api=1&query=Multifamiliar+Guajira+A%2C+Cra.+24D+No.+52-90+Sur%2C+Bogot%C3%A1",
-    "parqueaderos": 1
+    "parqueaderos": 1,
+    "cercanias": [
+      "Centro Comercial Tunal: 100 metros",
+      "Centro Comercial Centro Mayor (el más grande de Colombia): 1,5 km (17 min a pie)",
+      "Parque Metropolitano y CAI El Tunal: 400 metros (5 min a pie)",
+      "Portal El Tunal o estación Calle 40 Sur (Caracas): 1,4 km (15 min a pie)",
+      "Paradero de SITP: 5 metros (justo en frente)",
+      "Paradero de alimentadores de TransMilenio: 400 metros (5 min a pie)",
+      "Hospital El Tunal: 1 km (14 min a pie)",
+      "Biblioteca Pública El Tunal: 900 metros (13 min a pie)",
+      "Centro Felicidad El Tunal: 1,4 km (15 min a pie)"
+    ]
   },
   {
     "id": "apt-002",
